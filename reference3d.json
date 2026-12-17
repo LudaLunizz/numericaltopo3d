@@ -1,0 +1,6 @@
+{
+  "cantilever_30x10x10": {"compliance_iter0": 6.888255535e1, "compliance_final": 6.071624079e0, "volume_final": 3.000000000e-1, "iterations": 50, "kept_cells": 8},
+  "cantilever_30x10x10_heaviside16": {"compliance_iter0": 6.888255535e1, "compliance_final": 3.879069709e0, "volume_final": 3.000000000e-1, "iterations": 90, "kept_cells": 8},
+  "bridge_40x10x8_two_cases": {"compliance_iter0": 8.598259072e0, "compliance_final": 5.590674450e-1, "volume_final": 2.000000000e-1, "iterations": 50, "kept_cells": 32},
+  "tower_16x16x16_oblique": {"compliance_iter0": 2.744533407e1, "compliance_final": 5.648222322e-1, "volume_final": 1.500000000e-1, "iterations": 50, "kept_cells": 16}
+}
