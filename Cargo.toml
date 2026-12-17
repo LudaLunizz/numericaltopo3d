@@ -1,0 +1,24 @@
+[package]
+name = "numericaltopo3d"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Clean-room 3D SIMP topology optimisation referee (hex8, density filter, Heaviside projection, OC, PCG); Rust port of the Python referee"
+license = "MIT"
+repository = "https://github.com/LudaLunizz/numericaltopo3d"
+publish = false
+
+[dependencies]
+serde_json = "1.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+
+[profile.release]
+opt-level = 3
