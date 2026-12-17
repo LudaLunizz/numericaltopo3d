@@ -5,14 +5,28 @@ commands; the [README](README.md) says what numericaltopo3d does.
 
 ## Setup
 
-TODO(secure-tree): table of the main paths and what they are, plus what is needed to build.
+| Path | What it is |
+|---|---|
+| `src/numericaltopo3d/core.py` | the solver: hex8 element, regions, filter, projection, analysis, OC, `solve()` |
+| `src/numericaltopo3d/cases.py` | the four reference cases |
+| `src/numericaltopo3d/__main__.py` | the command line |
+| `tests/test_referee.py` | unit tests and the reference cases (`slow` marks the full runs) |
+| `check.py`, `reference3d.json` | compare the four cases with `topo3d.rs` results (0.4 % band) |
+| `docs/CLEAN-ROOM.md` | the clean-room record |
+
+You need Python 3.10 or newer: `pip install -r requirements.txt pytest`.
+
+numericaltopo3d is clean-room code (see the README). Please only contribute code you
+wrote yourself from the method, not code copied or translated from other
+topology-optimisation programs.
 
 ## Before you open a pull request
 
 These are what CI runs (`.github/workflows/`):
 
 ```sh
-TODO(secure-tree): the exact CI commands
+pip install -r requirements.txt pytest
+python -m pytest -q
 ```
 
 ## Conventions
