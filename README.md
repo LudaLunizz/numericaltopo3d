@@ -1,6 +1,6 @@
 # numericaltopo3d
 
-Clean-room Python reference implementation of 3D SIMP (Solid Isotropic Material with Penalisation)
+Clean-room Python reference implementation (with a Rust port, see "Rust" below) of 3D SIMP (Solid Isotropic Material with Penalisation)
 topology optimisation on a regular grid of cubic cells. MIT licensed: free for anyone to use, also
 commercially.
 
@@ -101,6 +101,27 @@ python -m pytest -q -m "not slow"  # without the four full runs
 Element stiffness (symmetric, positive semi-definite, exactly 6 rigid-body modes), a slender solid
 cantilever against beam theory (loose band: full-integration hexahedra are stiff in bending), filter
 rows summing to 1, the optimality-criteria step meeting the volume, and the four reference cases.
+
+## Rust
+
+A Rust port of the referee sits next to the Python package (`src/lib.rs`, `src/main.rs`): the same
+maths as `core.py`, with a Jacobi-preconditioned conjugate gradient (matrix-free, element by element,
+warm started, relative residual 1e-12) in place of SuperLU. Its only dependency is `serde_json`.
+
+```bash
+cargo build --release
+cargo run --release -- cantilever_30x10x10 --verbose   # one case (or `all`), same summary as the Python CLI
+cargo run --release -- --check reference3d.json        # the four cases against the reference, exit 1 if any is outside 0.4 %
+cargo test                                             # fast unit tests
+cargo test --release -- --ignored                      # the full check as a test
+```
+
+The check runs the four cases in parallel (one thread each) and takes about 30 s (65 s CPU); the
+numbers equal the Python ones to the digits shown above (final compliance within 4e-5 % of the
+reference, the start compliance within 2e-8 %).
+
+The Rust port was written from the clean-room Python referee in this repository only, see
+[docs/CLEAN-ROOM.md](docs/CLEAN-ROOM.md).
 
 ## Clean room
 

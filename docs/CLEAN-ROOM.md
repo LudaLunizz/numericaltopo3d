@@ -72,3 +72,16 @@ The full `check.py` run takes 5 min 7 s. The full `pytest` run, slow cases inclu
 | | iterations / kept | 50 / 16 | 50 / 16 | equal |
 
 `check.py`: **0 outside 0.4 %**. All four cases agree to better than 1e-4 %.
+
+## Rust port (0.2.0)
+
+The Rust port (`Cargo.toml`, `src/lib.rs`, `src/main.rs`) was written by an AI coding agent from this
+repository's Python referee only: `src/numericaltopo3d/` (`core.py`, `cases.py`, `__main__.py`),
+`check.py`, `tests/test_referee.py`, `reference3d.json` and the README, plus the original task
+description for the method. For crate conventions only (the `[lints]` block, `rust-toolchain.toml`,
+`clippy.toml`, the CI layout, `.gitignore`) it read the config files of our own sibling crate
+numericaltopo2d and grepped its sources for how it avoids indexing; it did not read its solver code.
+It did not open, grep or list `topo3d.rs`, `stress3d.rs` or any other file of the Generative Design
+Engine plugin, the held-back folder, or any published topology-optimisation code (top3d, top88,
+top99, top71, PolyTop or ports), and it did no web searches. The one change of method is the linear
+solver: SuperLU is replaced by a Jacobi-preconditioned CG to a relative residual of 1e-12.
