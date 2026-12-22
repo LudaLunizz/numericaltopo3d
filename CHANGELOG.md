@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-22)
+
+- The README now ends with a copyright line. No change in the code since 0.2.0.
+
 ## 0.2.0 (2026-12-17)
 
 - Rust port: a `numericaltopo3d` crate next to the Python package, with the same maths as `core.py`

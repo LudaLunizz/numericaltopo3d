@@ -1,6 +1,6 @@
 [package]
 name = "numericaltopo3d"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.88"
 description = "Clean-room 3D SIMP topology optimisation referee (hex8, density filter, Heaviside projection, OC, PCG); Rust port of the Python referee"
