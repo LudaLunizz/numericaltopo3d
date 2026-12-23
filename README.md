@@ -146,3 +146,5 @@ Not covered yet: the build-plate (overhang) layer filter of `topo3d.rs`.
 Copyright © 2026 LudaLunizz.
 
 MIT, see [LICENSE](LICENSE).
+
+Contact: hello@ludalunizz.com.
