@@ -4,6 +4,8 @@ Clean-room Python reference implementation (with a Rust port, see "Rust" below) 
 topology optimisation on a regular grid of cubic cells. MIT licensed: free for anyone to use, also
 commercially.
 
+<img src="docs/demo.gif" width="860" alt="numericaltopo3d optimising a 3D cantilever: voxels thinning into a sharp truss as the projection sharpens">
+
 It is a *referee*: a second, independent implementation used to check the numbers of another 3D
 optimiser, the `topo3d.rs` module of the
 [Generative Design Engine plugin for SolidCraft](https://github.com/LudaLunizz/Generative-design-plugin-for-SolidCraft).
