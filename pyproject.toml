@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "numericaltopo3d"
-version = "0.2.1"
+version = "0.2.2"
 description = "Clean-room 3D SIMP topology optimisation referee (hex8, density filter, Heaviside projection, OC)"
 readme = "README.md"
 license = "MIT"
